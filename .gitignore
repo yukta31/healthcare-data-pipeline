@@ -1,0 +1,5 @@
+gcp-key.json
+venv/
+data/
+.pytest_cache/
+__pycache__/
