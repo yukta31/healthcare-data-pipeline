@@ -1,5 +1,8 @@
 import pandas as pd
 import pytest
+import os
+
+DATA_AVAILABLE = os.path.exists("data/hospital_general_information.csv")
 
 from transform import clean_hospitals, clean_care
 
@@ -84,6 +87,7 @@ def test_dates_are_parsed(raw_care):
 
 
 # ---------- Test on the REAL data ----------
+@pytest.mark.skipif(not DATA_AVAILABLE, reason="Real CMS data not available (e.g., in CI)")
 
 def test_real_data_every_care_row_has_a_hospital():
     hospitals = clean_hospitals(pd.read_csv("data/hospital_general_information.csv", dtype=str))
