@@ -1,5 +1,5 @@
 # Healthcare Data Pipeline on Google Cloud (BigQuery)
-
+![Data pipeline tests](https://github.com/yukta31/healthcare-data-pipeline/actions/workflows/tests.yml/badge.svg)
 An end-to-end ETL pipeline that loads public CMS Medicare hospital data into Google BigQuery, cleans and validates it, and answers real questions about emergency room performance with SQL.
 
 ## Pipeline
@@ -18,6 +18,7 @@ CMS CSV files  →  Python (pandas) clean + validate  →  BigQuery  →  SQL an
 - **Transform:** renames columns for BigQuery, converts "Not Available" to proper nulls, parses scores and dates, removes duplicates, and prints a data-quality report
 - **Load:** creates the BigQuery dataset and loads both tables with the BigQuery Python client
 - **Test:** 9 pytest data-quality tests, including a referential-integrity check on the real data
+- **CI:** GitHub Actions runs the test suite automatically on every push to `main`
 
 ## Data quality findings
 - 2,269 of 5,435 hospitals (42%) have no CMS star rating
