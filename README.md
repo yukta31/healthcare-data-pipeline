@@ -45,6 +45,16 @@ Transformations are modeled in dbt as a layered warehouse in BigQuery:
 | Reporting | `mart_state_ed_summary` (53 rows) | Table, ready for analysts |
 
 **dbt tests (8, all passing):** `unique` and `not_null` on primary keys, `accepted_values` on the rating band, and a `relationships` test confirming every ER fact maps to a real hospital.
+## Rating history: SCD Type 2 (`dim_hospitals_history`)
+Four real yearly CMS snapshots (2023 to 2026, from the CMS data archive, loaded by `load_history.py`) are collapsed into a Type 2 slowly changing dimension: one row per version of each hospital's star rating, with `valid_from`, `valid_to`, and `is_current`. Hospitals that drop out of CMS data get a closed final version.
+
+- 21,689 snapshot rows → 10,400 versions
+- Custom dbt tests: exactly one current version per hospital, and no overlapping versions
+
+**Findings (`sql/08_rating_history.sql`):**
+- 2,807 of 5,693 hospitals (49%) changed rating at least once in three years; 258 dropped out of CMS data
+- Among hospitals rated at both ends: 853 improved, 899 declined, 1,414 unchanged
+- Largest drops include hospitals that fell from 5 stars to 1
 
 ## SQL analysis (`/sql`)
 | File | Concepts |

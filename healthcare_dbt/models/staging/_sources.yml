@@ -9,3 +9,5 @@ sources:
         description: "Raw CMS Hospital General Information, loaded by load.py"
       - name: timely_care_partitioned
         description: "Raw CMS Timely and Effective Care, incrementally loaded by incremental_load.py"
+      - name: hospital_snapshots
+        description: "Yearly CMS Hospital General Information snapshots (2023-2026), loaded by load_history.py"
