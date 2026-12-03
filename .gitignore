@@ -3,3 +3,4 @@ venv/
 data/
 .pytest_cache/
 __pycache__/
+logs/

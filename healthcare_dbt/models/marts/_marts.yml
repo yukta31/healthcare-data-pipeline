@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: dim_hospitals
+    description: "One row per hospital with CMS rating band"
+    columns:
+      - name: facility_id
+        description: "CMS facility ID (primary key)"
+        tests:
+          - unique
+          - not_null
+      - name: rating_band
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['Not rated', 'High (4-5 stars)', 'Average (3 stars)', 'Low (1-2 stars)']
+
+  - name: fct_ed_wait_times
+    description: "Median minutes patients spend in the ED before leaving (OP_18b)"
+    columns:
+      - name: facility_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_hospitals')
+                field: facility_id
+      - name: ed_minutes
+        tests:
+          - not_null
+
+  - name: mart_state_ed_summary
+    description: "State-level ER performance summary for analysts"
+    columns:
+      - name: state
+        tests:
+          - unique
+          - not_null

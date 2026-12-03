@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: healthcare
+    database: triple-circle-516618-c7
+    schema: healthcare
+    tables:
+      - name: hospitals
+        description: "Raw CMS Hospital General Information, loaded by load.py"
+      - name: timely_care_partitioned
+        description: "Raw CMS Timely and Effective Care, incrementally loaded by incremental_load.py"
